@@ -36,8 +36,8 @@ function renderPage(content='', values={}){
       <label for="weight">Weight (kg)</label>
       <input type="number" id="weight" name="weight" step="any" placeholder="e.g. 65" value="${escapeHtml(weight)}">
 
-      <label for="height">Height (m)</label>
-      <input type="number" id="height" name="height" step="any" placeholder="e.g. 1.70" value="${escapeHtml(height)}">
+     <label for="height">Height (cm)</label>
+     <input type="number" id="height" name="height" step="any" placeholder="e.g. 170" value="${escapeHtml(height)}">
 
       <button type="submit">Calculate</button>
     </form>
@@ -65,7 +65,7 @@ app.post('/calculate-bmi', (req, res)=>{
         );
     }
 
-    const bmi=calculateBmi(w,h);
+    const bmi=calculateBmi(w,h/100);
     const {name, cssClass}=getCategory(bmi);
 
     res.send(
