@@ -86,9 +86,10 @@ I added CSS for a clean, responsive layout, styled inputs and a button. The resu
  
 I uploaded the project to a public GitHub repository and made a separate commit for each part of the work.
  
-![Step 8: commit history](screenshots/10-commits.png)
- 
-## Summary
- 
-[Write 3-5 sentences in your own words: what you built, what was difficult and how you solved it. For example: the PowerShell script execution policy error, the npm error caused by a Cyrillic folder name, the mistake with the form field names (`weight`/`height`) in `req.body`, and what you learned about Express routes, middleware and validation.]
+![Step 8: commit history](image-8.png)
+ In this assignment I built a BMI calculator web service with Node.js and Express. The server has two routes: `GET /` returns an HTML form, and `POST /calculate-bmi` reads the weight and height from `req.body`, validates them on the server (both values must be finite numbers greater than 0), calculates the BMI and shows the result with its category on the page. The calculation logic is placed in a separate module (`bmi.js`), and the result block is color-coded with CSS depending on the category.
+
+During the work I ran into several problems. PowerShell blocked `npm` because of the script execution policy, and `npm init` failed because my folder name was written in Cyrillic, so I created a separate project folder with a Latin name. Later the calculator always showed an error because I read `req.body.w` instead of `req.body.weight`: I learned that the keys in `req.body` come from the `name` attributes of the form fields. I also fixed a layout bug caused by `margin-top: 100%` on the heading.
+
+Through this assignment I learned how Express handles routing, the difference between GET and POST, why server-side validation is necessary, and how to publish a project to GitHub with separate commits.
  
