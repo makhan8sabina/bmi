@@ -15,12 +15,16 @@ function renderPage(content=''){
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMI Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  git<link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="card">
-    <h1>BMI Calculator</h1>
-    <form action="/calculate-bmi" method="POST">
+  <p class="tagline">Health check</p>
+  <h1>BMI Calculator</h1>
+  <form action="/calculate-bmi" method="POST">
       <label for="weight">Weight (kg)</label>
       <input type="number" id="weight" name="weight" step="any" placeholder="e.g. 65">
 
@@ -40,8 +44,8 @@ app.get('/', (req, res)=>{
 });
 
 app.post('/calculate-bmi', (req, res)=>{
-    const w=Number(req.body.w);
-    const h=Number(req.body.h);
+    const w=Number(req.body.weight);
+    const h=Number(req.body.height);
 
     const isValid=Number.isFinite(w) && Number.isFinite(h) && w>0 && h>0;
     if (!isValid){
