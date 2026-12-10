@@ -6,19 +6,7 @@
 ## Objective
  
 The goal of this assignment is to get familiar with server-side programming in Node.js: routing, handling HTTP requests, and processing form data. I built a simple web service with Express that calculates Body Mass Index (BMI) from the weight and height entered by the user and shows the result with a color-coded category.
- 
-## Project structure
- 
-```
-bmi-calculator/
-├── public/
-│   └── style.css      # styles for the form and results
-├── bmi.js             # BMI calculation and category logic
-├── server.js          # Express server and routes
-├── package.json
-├── .gitignore
-└── README.md
-```
+
  
 ## How to run
  
@@ -49,7 +37,7 @@ I created the Express app and made it listen on port 3000. I enabled `express.ur
  
 ### Step 4. GET / route: the HTML form
  
-The `GET /` route returns an HTML page with a form where the user enters weight (kg) and height (m). The form is sent to `/calculate-bmi` using the POST method.
+The `GET /` route returns an HTML page with a form where the user enters weight (kg) and height (cm). The form is sent to `/calculate-bmi` using the POST method.
  
 ![Step 4: the form](image-2.png)
  
@@ -61,7 +49,7 @@ The route reads `weight` and `height` from `req.body`, converts them to numbers 
  
 ### Step 6. BMI calculation and categories
  
-The BMI is calculated with the formula `BMI = weight (kg) / height² (m)`. The category is chosen by the value:
+The BMI is calculated with the formula `BMI = weight (kg) / height² (cm)`. The category is chosen by the value:
  
 | BMI | Category |
 |---|---|
@@ -92,4 +80,6 @@ I uploaded the project to a public GitHub repository and made a separate commit 
 During the work I ran into several problems. PowerShell blocked `npm` because of the script execution policy, and `npm init` failed because my folder name was written in Cyrillic, so I created a separate project folder with a Latin name. Later the calculator always showed an error because I read `req.body.w` instead of `req.body.weight`: I learned that the keys in `req.body` come from the `name` attributes of the form fields. I also fixed a layout bug caused by `margin-top: 100%` on the heading.
 
 Through this assignment I learned how Express handles routing, the difference between GET and POST, why server-side validation is necessary, and how to publish a project to GitHub with separate commits.
+
+(i changed m to cm, but im toooo lazy to change screenshots of this update, sorryy =D)
  
